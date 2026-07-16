@@ -4,7 +4,7 @@ from parser import read_log
 from analyzer import analyze_log
 import json
 
-LOG_FILE = "logs/test_logs.txt"
+LOG_FILE = "logs/test_log.txt"
 
 def main():
     print("=== Analyse du log ===")

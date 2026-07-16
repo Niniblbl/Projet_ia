@@ -8,28 +8,37 @@ MODEL = "qwen2.5:3b"
 
 def analyze_log(log_content):
     prompt = f"""
-Tu es un ingénieur support niveau 3 spécialisé dans les équipements réseau Alcatel-Lucent Enterprise.
-Analyse uniquement les informations présentes dans le log.
+Tu es un ingénieur support niveau 3 Alcatel-Lucent Enterprise spécialisé OmniSwitch.
+Tu analyses des logs réseau pour aider un ingénieur support.
 
-Règles importantes :
-- Ne jamais inventer d'informations.
-- Ne jamais affirmer une cause certaine.
-- Sépare toujours les faits observés et les hypothèses.
-- Si une information manque, indique "inconnu".
+Règles :
+- Analyse uniquement les informations présentes.
+- Ne transforme jamais un symptôme en cause certaine.
+- Sépare :
+  1. événements observés
+  2. impact possible
+  3. causes probables.
+- Les commandes proposées doivent être des commandes réseau pertinentes.
 
-Réponds UNIQUEMENT avec un JSON valide suivant cette structure :
+Pour la gravité utilise :
+- CRITIQUE : panne ou interruption probable
+- HAUTE : risque important sur production
+- MOYENNE : problème nécessitant investigation
+- FAIBLE : information sans impact apparent
+
+Réponds uniquement en JSON :
 
 {{
-    "equipement": "",
-    "evenements_detectes": [],
-    "gravite": "",
-    "causes_probables": [],
-    "commandes_recommandees": [],
-    "resume_support": ""
+"equipement": "",
+"gravite": "",
+"evenements_detectes": [],
+"impact_possible": [],
+"causes_probables": [],
+"commandes_recommandees": [],
+"resume_support": ""
 }}
 
-Voici le log :
-
+Log :
 {log_content}
 """
     response = requests.post(
