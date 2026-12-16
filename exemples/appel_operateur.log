@@ -1,0 +1,7 @@
+14:02:10.175 SIP RX from 203.0.113.5:5060 INVITE sip:+33199001234@198.51.100.20 Call-ID: 8f2c41@10.10.5.21
+14:02:10.176 SIP TX to 203.0.113.5:5060 100 Trying
+14:02:16.940 SIP TX to 203.0.113.5:5060 200 OK (SDP c=IN IP4 198.51.100.20 m=audio 40100)
+14:02:16.990 SIP RX from 203.0.113.5:5060 ACK
+14:02:17.000 RTP no packets received from 10.10.5.21:32000 (private address behind NAT, public 203.0.113.5)
+14:02:47.000 RTP timeout: no RTP received for 30 s on call 8f2c41@10.10.5.21
+14:02:48.950 SIP TX to 203.0.113.5:5060 BYE Reason: Q.850;cause=102

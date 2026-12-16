@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+# Ne jamais publier de vrais logs ni de table de correspondance
+logs/
+partage/
+anonymise/
+correspondance.csv
+rapport*.md

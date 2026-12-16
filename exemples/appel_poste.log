@@ -1,0 +1,36 @@
+14:02:10.101 SIP TX to 198.51.100.20:5060
+INVITE sip:+33199001234@198.51.100.20 SIP/2.0
+Via: SIP/2.0/UDP 10.10.5.21:5060;branch=z9hG4bK77a
+From: "Marie Lefebvre" <sip:2041@10.10.5.21>;tag=a1
+To: <sip:+33199001234@198.51.100.20>
+Call-ID: 8f2c41@10.10.5.21
+CSeq: 1 INVITE
+Contact: <sip:2041@10.10.5.21:5060>
+Content-Type: application/sdp
+c=IN IP4 10.10.5.21
+m=audio 32000 RTP/AVP 8 0 101
+a=rtpmap:8 PCMA/8000
+
+14:02:10.180 SIP RX from 198.51.100.20:5060
+SIP/2.0 100 Trying
+Call-ID: 8f2c41@10.10.5.21
+
+14:02:11.402 SIP RX from 198.51.100.20:5060
+SIP/2.0 183 Session Progress
+Call-ID: 8f2c41@10.10.5.21
+c=IN IP4 198.51.100.20
+m=audio 40100 RTP/AVP 8
+
+14:02:16.950 SIP RX from 198.51.100.20:5060
+SIP/2.0 200 OK
+Call-ID: 8f2c41@10.10.5.21
+Contact: <sip:+33199001234@198.51.100.20:5060>
+
+14:02:16.951 SIP TX to 198.51.100.20:5060
+ACK sip:+33199001234@198.51.100.20:5060 SIP/2.0
+Call-ID: 8f2c41@10.10.5.21
+
+14:02:48.952 SIP RX from 198.51.100.20:5060
+BYE sip:2041@10.10.5.21:5060 SIP/2.0
+Call-ID: 8f2c41@10.10.5.21
+Reason: Q.850;cause=102;text="Recovery on timer expiry - no RTP received"
